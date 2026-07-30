@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nạp thẻ FF VIP - Kim cương</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; }
+        body { background: #0a0e1a; display: flex; justify-content: center; padding: 20px; min-height: 100vh; align-items: center; }
+        .app { max-width: 460px; width: 100%; background: linear-gradient(145deg, #1a1f30, #0f1422); border-radius: 36px; padding: 24px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 0 2px #f5a62355, 0 0 20px #f5a62333; position: relative; overflow: hidden; border: 1px solid #f5a62388; }
+        .app::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, #f5a62333, transparent, #f5a62333, transparent); animation: xoayVip 8s linear infinite; pointer-events: none; z-index: 0; }
+        @keyframes xoayVip { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .app > * { position: relative; z-index: 1; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f5a62366; padding-bottom: 14px; }
+        .header-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .ff-logo { display: flex; align-items: center; gap: 4px; background: #e60012; padding: 4px 14px 4px 10px; border-radius: 40px; color: #fff; font-weight: 900; font-size: 18px; box-shadow: 0 0 15px #e6001266; }
+        .ff-logo svg { width: 28px; height: 28px; fill: white; }
+        .diamond-icon { display: flex; align-items: center; gap: 4px; background: linear-gradient(145deg, #1a73e8, #0d47a1); padding: 4px 14px 4px 10px; border-radius: 40px; color: #fff; font-weight: bold; font-size: 14px; box-shadow: 0 0 12px #1a73e866; }
+        .diamond-icon svg { width: 20px; height: 20px; fill: #b9f2ff; }
+        .badge-vip { background: linear-gradient(145deg, #f5a623, #d4891b); color: #fff; padding: 4px 18px; border-radius: 40px; font-size: 12px; font-weight: 900; box-shadow: 0 0 20px #f5a62388; text-transform: uppercase; letter-spacing: 1px; }
+
+        .tab-bar { display: flex; gap: 10px; margin: 16px 0 12px; }
+        .tab-btn { flex: 1; padding: 10px; border: 2px solid #2a3a5a; border-radius: 40px; background: transparent; color: #8899bb; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .tab-btn.active { border-color: #f5a623; background: #f5a62322; color: #f5e6c8; box-shadow: 0 0 20px #f5a62333; }
+
+        .form-group { margin: 12px 0; }
+        .form-group label { display: block; color: #aabbdd; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .form-group input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #2a3a5a; background: #0f1422; color: #fff; font-size: 15px; outline: none; transition: 0.2s; }
+        .form-group input:focus { border-color: #f5a623; box-shadow: 0 0 20px #f5a62333; }
+        .form-group input::placeholder { color: #556688; }
+
+        .uid-box { background: #232a3f; border-radius: 16px; padding: 14px 16px; margin: 10px 0 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #f5a62355; }
+        .uid-box input { border: none; background: transparent; font-size: 16px; outline: none; width: 65%; font-weight: 500; color: #fff; }
+        .uid-box input::placeholder { color: #8888aa; }
+        .uid-box button { background: linear-gradient(145deg, #f5a623, #d4891b); color: #0a0e1a; border: none; padding: 8px 22px; border-radius: 40px; font-weight: 900; cursor: pointer; transition: 0.2s; box-shadow: 0 0 20px #f5a62366; }
+        .uid-box button:hover { transform: scale(1.05); box-shadow: 0 0 35px #f5a623aa; }
+
+        .promo { background: linear-gradient(135deg, #f5a62322, #d4891b22); border-radius: 16px; padding: 12px 16px; margin: 14px 0; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #f5a623; border: 1px solid #f5a62344; }
+        .promo span:first-child { font-weight: bold; display: flex; align-items: center; gap: 6px; color: #f5e6c8; }
+
+        .moc { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+        .moc-item { background: #1a2135; padding: 6px 16px; border-radius: 30px; font-size: 14px; border: 1px solid #334466; color: #aabbdd; cursor: default; }
+        .moc-item.active { border-color: #f5a623; background: #f5a62322; color: #f5e6c8; font-weight: bold; box-shadow: 0 0 15px #f5a62344; }
+
+        .menhgia { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+        .card { background: #141c2e; border-radius: 20px; padding: 14px 10px; text-align: center; border: 2px solid #2a3a5a; transition: 0.2s; cursor: pointer; position: relative; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
+        .card.hot { border-color: #f5a623; background: linear-gradient(145deg, #1a2135, #2a1f10); box-shadow: 0 0 30px #f5a62333; }
+        .card .km { font-size: 12px; color: #8899bb; display: flex; justify-content: center; align-items: center; gap: 4px; }
+        .card .km svg { width: 16px; height: 16px; fill: #f5a623; }
+        .card .price { font-size: 18px; font-weight: bold; margin: 6px 0; color: #f0e6d0; }
+        .card .bonus { font-size: 13px; color: #f5a623; }
+        .card .diamond-badge { position: absolute; top: -8px; right: -8px; background: linear-gradient(145deg, #f5a623, #d4891b); color: #0a0e1a; border-radius: 30px; padding: 2px 12px; font-size: 11px; font-weight: 900; box-shadow: 0 0 20px #f5a62388; }
+
+        .btn-nap { width: 100%; background: linear-gradient(145deg, #f5a623, #d4891b); color: #0a0e1a; border: none; padding: 16px; border-radius: 60px; font-size: 18px; font-weight: 900; margin-top: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; transition: 0.2s; box-shadow: 0 0 40px #f5a62366; }
+        .btn-nap:hover { transform: scale(1.03); box-shadow: 0 0 60px #f5a623aa; }
+        .btn-nap svg { width: 28px; height: 28px; fill: #0a0e1a; }
+
+        .log { margin-top: 20px; background: #0a0e1a; color: #7fdbff; padding: 14px; border-radius: 16px; font-size: 13px; max-height: 130px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; font-family: 'Courier New', monospace; border: 1px solid #f5a62344; box-shadow: inset 0 0 30px #00000088; }
+        .log::-webkit-scrollbar { width: 4px; }
+        .log::-webkit-scrollbar-track { background: #0a0e1a; }
+        .log::-webkit-scrollbar-thumb { background: #f5a623; border-radius: 10px; }
+
+        .hidden { display: none !important; }
+        .btn-secondary { background: #2a3a5a; color: #aabbdd; border: 1px solid #3a4a6a; padding: 8px 16px; border-radius: 40px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn-secondary:hover { background: #3a4a6a; }
+
+        @media (max-width: 400px) { .menhgia { grid-template-columns: 1fr 1fr; } .header-left { gap: 6px; } }
+    </style>
+</head>
+<body>
+<div class="app" id="app">
+    <div class="header">
+        <div class="header-left">
+            <div class="ff-logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                FF
+            </div>
+            <div class="diamond-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L6.5 7.5 12 4.5l5.5 3L12 9.5zm0 2.5l-8-4v8l8 4 8-4v-8l-8 4z"/></svg>
+                Kim cương
+            </div>
+        </div>
+        <span class="badge-vip">⭐ VIP</span>
+    </div>
+
+    <!-- Tab Đăng nhập / Đăng ký -->
+    <div class="tab-bar">
+        <button class="tab-btn active" data-tab="login" id="tabLogin">Đăng nhập</button>
+        <button class="tab-btn" data-tab="register" id="tabRegister">Đăng ký</button>
+    </div>
+
+    <!-- Form Đăng nhập -->
+    <div id="loginForm">
+        <div class="title" style="margin-top:0;">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Đăng nhập
+        </div>
+        <div class="uid-box" style="flex-direction:column; gap:10px; align-items:stretch;">
+            <input type="text" id="loginUid" placeholder="Tên đăng nhập hoặc UID" value="FFVIP888">
+            <input type="password" id="loginPass" placeholder="Mật khẩu" style="background:#0f1422; border:1px solid #2a3a5a; border-radius:12px; padding:12px 16px; color:#fff;">
+            <button id="loginBtn" style="width:100%;">Đăng nhập</button>
+        </div>
+    </div>
+
+    <!-- Form Đăng ký -->
+    <div id="registerForm" class="hidden">
+        <div class="title" style="margin-top:0;">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Tạo tài khoản VIP
+        </div>
+        <div class="form-group">
+            <label>Tên hiển thị</label>
+            <input type="text" id="regName" placeholder="Tên của bạn" value="Người chơi VIP">
+        </div>
+        <div class="form-group">
+            <label>UID (tự động tạo)</label>
+            <input type="text" id="regUid" placeholder="UID sẽ tự sinh" readonly style="color:#f5a623; font-weight:bold;">
+        </div>
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="regPass" placeholder="Mật khẩu tối thiểu 6 ký tự">
+        </div>
+        <div class="form-group">
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" id="regPassConfirm" placeholder="Nhập lại mật khẩu">
+        </div>
+        <button id="registerBtn" style="width:100%; background:linear-gradient(145deg,#f5a623,#d4891b); border:none; padding:14px; border-radius:40px; font-weight:900; color:#0a0e1a; font-size:16px; cursor:pointer; box-shadow:0 0 20px #f5a62366;">Tạo tài khoản</button>
+        <div style="margin-top:10px; text-align:center; color:#8899bb; font-size:13px;">Đã có tài khoản? <span id="switchToLogin" style="color:#f5a623; font-weight:bold; cursor:pointer;">Đăng nhập</span></div>
+    </div>
+
+    <!-- Phần còn lại (nạp thẻ) -->
+    <div id="napSection">
+        <div class="promo">
+            <span>💎 Nạp thẻ lần đầu - Tặng kim cương VIP</span>
+            <span style="color:#f5a623;font-weight:900;">Xem thưởng ▶</span>
+        </div>
+        <div class="moc" id="mocContainer">
+            <span class="moc-item">0</span>
+            <span class="moc-item">50.000đ</span>
+            <span class="moc-item active">100.000đ</span>
+            <span class="moc-item">200.000đ</span>
+            <span class="moc-item">500.000đ</span>
+        </div>
+
+        <div class="title" style="margin-top:4px;">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            2. Mệnh giá nạp VIP
+        </div>
+        <div class="menhgia" id="menhgiaContainer">
+            <div class="card" data-price="0" data-bonus="0"><div class="km"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg> KM</div><div class="price">0đ</div><div class="bonus">+0</div></div>
+            <div class="card" data-price="50000" data-bonus="2830"><div class="km"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg> KM</div><div class="price">50.000đ</div><div class="bonus">+2.830</div><span class="diamond-badge">💎5</span></div>
+            <div class="card" data-price="100000" data-bonus="5660"><div class="km"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg> KM</div><div class="price">100.000đ</div><div class="bonus">+5.660 + 2.830</div><span class="diamond-badge">💎12</span></div>
+            <div class="card" data-price="200000" data-bonus="11320"><div class="km"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg> KM</div><div class="price">200.000đ</div><div class="bonus">+11.320 + 5.660</div><span class="diamond-badge">💎25</span></div>
+            <div class="card hot" data-price="500000" data-bonus="0"><div class="km"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg> HOT</div><div class="price">500.000đ</div><div class="bonus">+ thưởng khủng</div><span class="diamond-badge">💎60</span></div>
+        </div>
+
+        <button class="btn-nap" id="napBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Nạp thẻ VIP - Nhận kim cương
+        </button>
+    </div>
+
+    <div class="log" id="logArea">[HTTPS] 🔒 Cổng thanh toán an toàn - Hệ thống bảo mật VIP</div>
+</div>
+
+<script>
+(function() {
+    const log = document.getElementById('logArea');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const switchToLogin = document.getElementById('switchToLogin');
+
+    const loginUid = document.getElementById('loginUid');
+    const loginPass = document.getElementById('loginPass');
+    const loginBtn = document.getElementById('loginBtn');
+
+    const regName = document.getElementById('regName');
+    const regUid = document.getElementById('regUid');
+    const regPass = document.getElementById('regPass');
+    const regPassConfirm = document.getElementById('regPassConfirm');
+    const registerBtn = document.getElementById('registerBtn');
+
+    const napBtn = document.getElementById('napBtn');
+    let currentUser = null;
+    let selectedPrice = 100000;
+    let selectedBonus = 5660;
+
+    // Tạo UID ngẫu nhiên
+    function generateUID() {
+        return 'FF' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 6).toUpperCase();
+    }
+    regUid.value = generateUID();
+
+    // Lưu tài khoản vào localStorage
+    function saveAccount(name, uid, pass) {
+        const accounts = JSON.parse(localStorage.getItem('ff_accounts') || '{}');
+        accounts[uid] = { name, uid, pass, diamond: 100, created: Date.now() };
+        localStorage.setItem('ff_accounts', JSON.stringify(accounts));
+        return accounts[uid];
+    }
+
+    function getAccount(uid) {
+        const accounts = JSON.parse(localStorage.getItem('ff_accounts') || '{}');
+        return accounts[uid] || null;
+    }
+
+    function updateDiamond(uid, amount) {
+        const accounts = JSON.parse(localStorage.getItem('ff_accounts') || '{}');
+        if (accounts[uid]) {
+            accounts[uid].diamond = (accounts[uid].diamond || 0) + amount;
+            localStorage.setItem('ff_accounts', JSON.stringify(accounts));
+        }
+    }
+
+    // Tab切换
+    tabLogin.addEventListener('click', function() {
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+    });
+    tabRegister.addEventListener('click', function() {
+        tabRegister.classList.add('active');
+        tabLogin.classList.remove('active');
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        regUid.value = generateUID();
+    });
+    switchToLogin.addEventListener('click', function() {
+        tabLogin.click();
+    });
+
+    // Đăng ký
+    registerBtn.addEventListener('click', function() {
+        const name = regName.value.trim();
+        const uid = regUid.value.trim();
+        const pass = regPass.value;
+        const confirm = regPassConfirm.value;
+
+        if (!name) { log.innerHTML += '\n[HTTPS] ⚠️ Vui lòng nhập tên hiển thị'; return; }
+        if (!uid) { log.innerHTML += '\n[HTTPS] ⚠️ Lỗi UID, thử lại'; return; }
+        if (pass.length < 6) { log.innerHTML += '\n[HTTPS] ⚠️ Mật khẩu tối thiểu 6 ký tự'; return; }
+        if (pass !== confirm) { log.innerHTML += '\n[HTTPS] ⚠️ Xác nhận mật khẩu không khớp'; return; }
+        if (getAccount(uid)) { log.innerHTML += '\n[HTTPS] ⚠️ UID đã tồn tại, tạo UID mới'; regUid.value = generateUID(); return; }
+
+        const account = saveAccount(name, uid, pass);
+        log.innerHTML += `\n[HTTPS] ✅ Tạo tài khoản thành công! Chào mừng ${name} (${uid})`;
+        log.innerHTML += `\n[HTTPS] 💎 Tặng 100 kim cương khởi đầu`;
+        currentUser = account;
+        tabLogin.click();
+        loginUid.value = uid;
+        loginPass.value = '';
+        // Tự động đăng nhập
+        setTimeout(() => loginBtn.click(), 300);
+    });
+
+    // Đăng nhập
+    loginBtn.addEventListener('click', function() {
+        const uid = loginUid.value.trim();
+        const pass = loginPass.value.trim();
+        if (!uid) { log.innerHTML += '\n[HTTPS] ⚠️ Nhập tên đăng nhập hoặc UID'; return; }
+        if (!pass) { log.innerHTML += '\n[HTTPS] ⚠️ Nhập mật khẩu'; return; }
+
+        // Tìm kiếm theo UID hoặc tên
+        const accounts = JSON.parse(localStorage.getItem('ff_accounts') || '{}');
+        let found = null;
+        for (let key in accounts) {
+            if (key === uid || accounts[key].name === uid) {
+                if (accounts[key].pass === pass) {
+                    found = accounts[key];
+                    break;
+                }
+            }
+        }
+        if (found) {
+            currentUser = found;
+            log.innerHTML += `\n[HTTPS] ✅ Đăng nhập thành công! Chào mừng ${found.name} (${found.uid})`;
+            log.innerHTML += `\n[HTTPS] 💎 Số kim cương hiện có: ${found.diamond || 0}`;
+        } else {
+            log.innerHTML += '\n[HTTPS] ❌ Sai tên đăng nhập hoặc mật khẩu';
+        }
+    });
+
+    // Chọn mệnh giá
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.card').forEach(c => {
+                c.style.borderColor = '#2a3a5a';
+                c.style.boxShadow = 'none';
+            });
+            this.style.borderColor = '#f5a623';
+            this.style.boxShadow = '0 0 0 3px #f5a62366, 0 0 30px #f5a62333';
+            selectedPrice = parseInt(this.dataset.price) || 0;
+            selectedBonus = parseInt(this.dataset.bonus) || 0;
+            log.innerHTML += `\n[HTTPS] 💎 Chọn gói VIP: ${this.querySelector('.price').innerText} + kim cương`;
+        });
+    });
+    document.querySelector('.card[data-price="100000"]').style.borderColor = '#f5a623';
+    document.querySelector('.card[data-price="100000"]').style.boxShadow = '0 0 0 3px #f5a62366, 0 0 30px #f5a62333';
+
+    // Nạp thẻ
+    napBtn.addEventListener('click', function() {
+        if (!currentUser) { log.innerHTML += '\n[HTTPS] ⚠️ Vui lòng đăng nhập trước khi nạp'; return; }
+        if (selectedPrice === 0) { log.innerHTML += '\n[HTTPS] ⚠️ Chọn mệnh giá hợp lệ'; return; }
+
+        const diamond = Math.floor(selectedPrice / 20000) + 5;
+        log.innerHTML += `\n[HTTPS] 💰 Xử lý giao dịch VIP: ${selectedPrice}đ + thưởng ${selectedBonus} + ${diamond} kim cương ...`;
+        setTimeout(() => {
+            updateDiamond(currentUser.uid, diamond);
+            currentUser.diamond = (currentUser.diamond || 0) + diamond;
+            log.innerHTML += `\n[HTTPS] ✅ Giao dịch thành công! Nhận: ${selectedPrice + selectedBonus}đ | 💎 ${diamond} kim cương VIP | Mã GD: FFVIP${Date.now()}`;
+            log.innerHTML += `\n[HTTPS] 💎 Tổng kim cương hiện tại: ${currentUser.diamond}`;
+        }, 600);
+    });
+
+    log.innerHTML = '[HTTPS] 🔒 Cổng thanh toán an toàn - Hệ thống bảo mật VIP';
+})();
+</script>
+</body>
+              </html>
